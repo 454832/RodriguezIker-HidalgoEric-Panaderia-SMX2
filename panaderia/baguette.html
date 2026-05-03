@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Producto - PANADERIA TU TIA</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #f8f9fa;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+        }
+        .cart-icon {
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            background: #eee;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            gap: 30px;
+        }
+        .product-image {
+            width: 350px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .details {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+        }
+        .details h1 {
+            margin-top: 0;
+            color: #333;
+        }
+        .price {
+            font-size: 1.6rem;
+            color: #d76034;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .cart-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+        .btn-add {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-add:hover {
+            background-color: #218838;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            text-decoration: none;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>PANADERIA TU TIA</h2>
+        <div class="cart-icon" onclick="viewCart()">🛒 Carrito (<span id="cart-count">0</span>)</div>
+    </header>
+
+    <div class="container">
+        <img src="img/baguette.jpg" alt="Producto" class="product-image">
+        
+        <div class="details">
+            <div>
+                <h1 id="product-name">Baguette</h1>
+                <div class="price" id="product-price">1,50</div>
+                <div class="description" id="product-description">
+                    La baguette es un pan francés largo y delgado, caracterizado por su corteza crujiente y dorada y su miga suave y alveolada. Es ideal para bocadillos o como acompañamiento de tus comidas diarias. ¡Un clásico indispensable en nuestra panadería!
+                </div>
+            </div>
+            
+            <div class="cart-actions">
+                <button class="btn-add" onclick="addToCart(document.getElementById('product-name').innerText, document.getElementById('product-price').innerText)">Añadir al carrito</button>
+            </div>
+        </div>
+    </div>
+    
+    <a href="index.html" class="back-link">← Volver al catálogo</a>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('panaderiaCart')) || [];
+        document.getElementById('cart-count').innerText = cart.length;
+
+        function addToCart(name, price) {
+            cart.push({ name: name, price: price });
+            localStorage.setItem('panaderiaCart', JSON.stringify(cart));
+            document.getElementById('cart-count').innerText = cart.length;
+            alert(name + ' añadido al carrito con éxito.');
+        }
+
+        function viewCart() {
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío en este momento.');
+            } else {
+                let items = ' Contenido de tu carrito:\n\n';
+                let total = 0;
+                cart.forEach((item, index) => {
+                    let priceValue = parseFloat(item.price.replace(',', '.'));
+                    items += (index + 1) + '. ' + item.name + ' - ' + item.price + ' €\n';
+                    total += priceValue;
+                });
+                items += '\nTotal: ' + total.toFixed(2) + ' €';
+                alert(items);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PANADERIA TU TIA</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="img/logo.jpg" type="image/jpg">
+    <style>
+        .header-cart {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        .cart-icon {
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            background: #eee;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+        .fotos1 a, .fotos2 a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="header-cart">
+        <h2>PANADERIA TU TIA</h2>
+        <div class="cart-icon" onclick="viewCart()">🛒 Carrito (<span id="cart-count">0</span>)</div>
+    </div>
+
+    <div>
+        <h1 class="panaderia">PANADERIA TU TIA</h1>
+        <p class="bio">Bienvenidos a la panadería tu tía, donde encontrarás los mejores panes y pasteles caseros. Nuestra panadería se enorgullece de ofrecer productos frescos y deliciosos, hechos con ingredientes de alta calidad. Ya sea que estés buscando un pan crujiente o un pan blando, tenemos algo para todos los gustos. ¡Ven y disfruta de nuestros productos artesanales hoy mismo!</p>
+    </div>
+
+    <div class="panes1">
+        <div>
+            <p>Baguette</p>
+        </div>
+
+        <div>
+            <p>Blanco</p>
+        </div>
+
+        <div>
+            <p>Centeno</p>
+        </div>
+
+        <div>
+            <p>Grano Germinado</p>
+        </div>
+    </div>
+
+    <div class="fotos1">
+        <div>
+            <a href="baguette.html"><img class="baguette" src="img/baguette.jpg" alt="Baguette"></a>
+        </div>
+
+        <div>
+            <a href="blanco.html"><img class="blanco" src="img/blanco.jpg" alt="Blanco"></a>
+        </div>
+
+        <div>
+            <a href="centeno.html"><img class="centeno" src="img/centeno.jpg" alt="Centeno"></a>
+        </div>
+
+        <div>
+            <a href="granogerminado.html"><img class="grano" src="img/granogerminado.jpg" alt="Grano Germinado"></a>
+        </div>
+    </div>
+
+    <br>
+    <br>
+
+     <div class="panes2">
+        <div>
+            <p>Masa madre</p>
+        </div>
+
+        <div>
+            <p>Multigrano</p>
+        </div>
+
+        <div>
+            <p>Trigo</p>
+        </div>
+
+        <div>
+            <p>Trigo integral</p>
+        </div>
+    </div>
+
+    <div class="fotos2">
+        <div>
+            <a href="masamadre.html"><img class="masamadre" src="img/masamadre.jpg" alt="Masa madre"></a>
+        </div>
+
+        <div>
+            <a href="multigrano.html"><img class="multigrano" src="img/multigrano.jpg" alt="Multigrano"></a>
+        </div>
+
+        <div>
+            <a href="trigo.html"><img class="trigo" src="img/trigo.jpg" alt="Trigo"></a>
+        </div>
+
+        <div>
+            <a href="trigointegral.html"><img class="trigointegral" src="img/trigointegral.jpg" alt="Trigo integral"></a>
+        </div>
+    </div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('panaderiaCart')) || [];
+        document.getElementById('cart-count').innerText = cart.length;
+
+        function viewCart() {
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío en este momento.');
+            } else {
+                let items = ' Contenido de tu carrito:\n\n';
+                let total = 0;
+                cart.forEach((item, index) => {
+                    let priceValue = parseFloat(item.price.replace(',', '.'));
+                    items += (index + 1) + '. ' + item.name + ' - ' + item.price + ' €\n';
+                    total += priceValue;
+                });
+                items += '\nTotal: ' + total.toFixed(2) + ' €';
+                alert(items);
+            }
+        }
+    </script>
+</body>
+</html>
